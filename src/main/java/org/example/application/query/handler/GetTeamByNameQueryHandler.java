@@ -1,5 +1,6 @@
 package org.example.application.query.handler;
 
+import jakarta.transaction.Transactional;
 import org.example.application.dto.TeamResponseDto;
 import org.example.application.exceptions.NotFoundException;
 import org.example.application.mapper.TeamMapper;
@@ -10,6 +11,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 @Service
+@Transactional
 public class GetTeamByNameQueryHandler {
     private final TeamRepository teamRepository;
     private final TeamMapper teamMapper;

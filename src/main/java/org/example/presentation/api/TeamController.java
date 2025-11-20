@@ -4,8 +4,8 @@ import org.example.application.command.command.CreateTeamCommand;
 import org.example.application.exceptions.AlreadyExistException;
 import org.example.application.command.handler.CreateTeamCommandHandler;
 import org.example.application.exceptions.NotFoundException;
-import org.example.application.query.error.HttpResponse;
 import org.example.application.query.handler.GetTeamByNameQueryHandler;
+import org.example.presentation.api.error.HttpResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -40,8 +40,8 @@ public class TeamController {
         } catch (AlreadyExistException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(
                     new HttpResponse(
-                            "TEAM_EXISTS",
-                            "team_name already exists"
+                        "TEAM_EXISTS",
+                        "team_name already exists"
                     )
             );
         }

@@ -1,4 +1,4 @@
-package org.example.application.query.error;
+package org.example.presentation.api.error;
 
 public record HttpResponse(
    String code,
