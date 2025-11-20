@@ -27,33 +27,15 @@ public class UserRepositoryImpl implements UserRepository {
             boolean isActive,
             String teamName
     ) {
-//        try {
+        try {
+            TeamEntity teamEntity = entityManager.find(TeamEntity.class, teamName);
 
-//        Query query = entityManager.createNativeQuery("""
-//            insert into user_entity (user_id, username, is_active, team_name)
-//            values (:userId, :username, :isActive, :teamName)
-//            on conflict (userId)
-//            do update set
-//            username = :username
-//            isActive = :isActive
-//            teamName = :teamName
-//            """);
-//
-//        query.setParameter("userId", userId);
-//        query.setParameter("username", username);
-//        query.setParameter("isActive", isActive);
-//        query.setParameter("teamName", teamName);
-//
-//        query.executeUpdate();
+            UserEntity user = new UserEntity(userId, username, teamEntity, isActive);
+            entityManager.merge(user);
 
-        TeamEntity teamEntity = entityManager.find(TeamEntity.class, teamName);
-
-        UserEntity user = new UserEntity(userId, username, teamEntity, isActive);
-        entityManager.merge(user);
-
-        return new Success<>();
-//        } catch (Exception e) {
-//            return new Error<>();
-//        }
+            return new Success<>();
+        } catch (Exception e) {
+            return new Error<>();
+        }
     }
 }

@@ -4,6 +4,7 @@ import org.example.application.command.command.CreateTeamCommand;
 import org.example.application.exceptions.AlreadyExistException;
 import org.example.application.command.handler.CreateTeamCommandHandler;
 import org.example.application.exceptions.NotFoundException;
+import org.example.application.query.error.HttpResponse;
 import org.example.application.query.handler.GetTeamByNameQueryHandler;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,7 +38,12 @@ public class TeamController {
             Map<String, Object> response = Map.of("team", res);
             return ResponseEntity.status(HttpStatus.CREATED).body(response);
         } catch (AlreadyExistException e) {
-            return ResponseEntity.badRequest().build();
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(
+                    new HttpResponse(
+                            "TEAM_EXISTS",
+                            "team_name already exists"
+                    )
+            );
         }
     }
 
@@ -48,7 +54,12 @@ public class TeamController {
         try {
             return ResponseEntity.ok(getTeamByNameQueryHandler.execute(teamName));
         } catch (NotFoundException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
+                    new HttpResponse(
+                        "NOT_FOUND",
+                        "resource not found"
+                    )
+            );
         }
     }
 }

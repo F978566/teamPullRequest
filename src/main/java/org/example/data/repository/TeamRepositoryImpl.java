@@ -34,14 +34,14 @@ public class TeamRepositoryImpl implements TeamRepository {
 
     @Override
     public Response<Void> createTeam(String teamName) {
-//        try {
-        TeamEntity teamEntity = new TeamEntity();
-        teamEntity.setName(teamName);
-        entityManager.persist(teamEntity);
-        return new Success<>();
-//        } catch (Exception e) {
-//            return new Error<>();
-//        }
+        try {
+            TeamEntity teamEntity = new TeamEntity();
+            teamEntity.setName(teamName);
+            entityManager.persist(teamEntity);
+            return new Success<>();
+        } catch (Exception e) {
+            return new Error<>();
+        }
     }
 
     @Override
