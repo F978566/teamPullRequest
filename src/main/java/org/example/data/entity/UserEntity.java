@@ -2,6 +2,8 @@ package org.example.data.entity;
 
 import jakarta.persistence.*;
 
+import java.util.Set;
+
 @Entity
 public class UserEntity {
     @Id
@@ -17,6 +19,21 @@ public class UserEntity {
     @ManyToOne
     @JoinColumn(name = "team_name", referencedColumnName = "name", nullable = false)
     private TeamEntity team;
+
+    @OneToMany(
+        mappedBy = "user",
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    )
+    private Set<PullRequestEntity> pullRequests;
+
+    @ManyToMany(cascade = { CascadeType.ALL })
+    @JoinTable(
+            name = "user_pr",
+            joinColumns = { @JoinColumn(name = "user_id") },
+            inverseJoinColumns = { @JoinColumn(name = "pull_request_id") }
+    )
+    private Set<PullRequestEntity> reviewedPullRequests;
 
     public UserEntity() {}
 

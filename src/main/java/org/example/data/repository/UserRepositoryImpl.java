@@ -11,10 +11,10 @@ import org.example.domain.repository.UserRepository;
 import org.example.domain.repository.response.Error;
 import org.example.domain.repository.response.Response;
 import org.example.domain.repository.response.Success;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 @Repository
 public class UserRepositoryImpl implements UserRepository {
@@ -77,6 +77,34 @@ public class UserRepositoryImpl implements UserRepository {
             return new Success<>(
                 userMapper.toDomain(userEntity)
             );
+        } catch (Exception e) {
+            return new Error<>();
+        }
+    }
+
+    @Override
+    public Response<List<String>> getLessBusyUsersFromTeam(
+            String[] excludeUsersId,
+            String teamName
+    ) {
+        try {
+            Query query = entityManager.createNativeQuery(
+            """
+                select u.user_id from user_entity u
+                left join pull_request pr on pr.user_id = u.user_id
+                where u.user_id != :excludeUsersId
+                and u.team_name = :teamName
+                group by u.user_id
+                order by count(pr.pull_request_id) ASC
+                limit 2
+                """,
+                String.class
+            );
+
+            query.setParameter("excludeUsersId", excludeUsersId[0]);
+            query.setParameter("teamName", teamName);
+
+            return new Success<>(query.getResultList());
         } catch (Exception e) {
             return new Error<>();
         }
