@@ -91,14 +91,16 @@ public class UserRepositoryImpl implements UserRepository {
         try {
             Query query = entityManager.createNativeQuery(
             """
-                select u.user_id from user_entity u
-                left join user_pr upr on upr.user_id = u.user_id
-                where u.user_id not in (:excludeUsersId)
-                and u.team_name = :teamName
-                and u.is_active = true
-                group by u.user_id
-                order by count(upr.pull_request_id) ASC
-                limit 2
+                    select u.user_id from user_entity u
+                    left join user_pr upr on upr.user_id = u.user_id
+                    left join pull_requests pr on pr.pull_request_id = upr.pull_request_id\s
+                        and pr.status = 'OPEN'  -- Count only OPEN PRs for current workload
+                    where u.user_id not in (:excludeUsersId)
+                    and u.team_name = :teamName
+                    and u.is_active = true
+                    group by u.user_id
+                    order by count(upr.pull_request_id) ASC
+                    limit 2
                 """,
                 String.class
             );
