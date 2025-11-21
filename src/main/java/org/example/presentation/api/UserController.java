@@ -4,6 +4,7 @@ import org.example.application.command.command.SetIsActiveCommand;
 import org.example.application.command.handler.SetIsActiveCommandHandler;
 import org.example.application.dto.UserDto;
 import org.example.application.exceptions.NotFoundException;
+import org.example.presentation.api.error.HttpError;
 import org.example.presentation.api.error.HttpResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -35,10 +36,10 @@ public class UserController {
             return ResponseEntity.status(HttpStatus.OK).body(response);
         } catch (NotFoundException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
-                new HttpResponse(
+                new HttpError(new HttpResponse(
                 "NOT_FOUND",
             "resource not found"
-                )
+                ))
             );
         }
     }

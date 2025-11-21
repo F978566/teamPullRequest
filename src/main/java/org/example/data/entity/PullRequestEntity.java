@@ -1,6 +1,7 @@
 package org.example.data.entity;
 
 import jakarta.persistence.*;
+import org.example.domain.entity.PullRequestStatus;
 
 import java.util.Date;
 import java.util.Set;
@@ -25,6 +26,10 @@ public class PullRequestEntity {
     @ManyToMany(mappedBy = "reviewedPullRequests")
     private Set<UserEntity> reviewers;
 
+    @Column
+    @Enumerated(EnumType.STRING)
+    private PullRequestStatus status;
+
     public PullRequestEntity() {}
 
     public PullRequestEntity(
@@ -47,6 +52,22 @@ public class PullRequestEntity {
         this.pullRequestName = pullRequestName;
         this.user = user;
         this.mergedAt = mergedAt;
+    }
+
+    public PullRequestStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(PullRequestStatus status) {
+        this.status = status;
+    }
+
+    public Set<UserEntity> getReviewers() {
+        return reviewers;
+    }
+
+    public void setReviewers(Set<UserEntity> reviewers) {
+        this.reviewers = reviewers;
     }
 
     public String getPullRequestId() {

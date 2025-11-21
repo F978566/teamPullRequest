@@ -14,6 +14,7 @@ import org.example.domain.repository.response.Success;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
+import java.util.Arrays;
 import java.util.List;
 
 @Repository
@@ -91,17 +92,18 @@ public class UserRepositoryImpl implements UserRepository {
             Query query = entityManager.createNativeQuery(
             """
                 select u.user_id from user_entity u
-                left join pull_request pr on pr.user_id = u.user_id
-                where u.user_id != :excludeUsersId
+                left join user_pr upr on upr.user_id = u.user_id
+                where u.user_id not in (:excludeUsersId)
                 and u.team_name = :teamName
+                and u.is_active = true
                 group by u.user_id
-                order by count(pr.pull_request_id) ASC
+                order by count(upr.pull_request_id) ASC
                 limit 2
                 """,
                 String.class
             );
 
-            query.setParameter("excludeUsersId", excludeUsersId[0]);
+            query.setParameter("excludeUsersId", Arrays.asList(excludeUsersId));
             query.setParameter("teamName", teamName);
 
             return new Success<>(query.getResultList());

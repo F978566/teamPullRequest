@@ -1,12 +1,19 @@
 package org.example.domain.repository;
 
+import org.example.domain.entity.PullRequest;
 import org.example.domain.repository.response.Response;
+
+import java.util.List;
 
 public interface PullRequestRepository {
     Response<Void> createPullRequest(
         String pullRequestId,
         String pullRequestName,
         String authorId,
-        String[] reviewersList
+        List<String> reviewersList
+    );
+
+    Response<PullRequest> getPullRequestById(
+        String pullRequestId
     );
 }
