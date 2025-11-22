@@ -12,7 +12,7 @@ public class PullRequestMapper {
                 pullRequestEntity.getPullRequestId(),
                 pullRequestEntity.getPullRequestName(),
                 pullRequestEntity.getUser().getUserId(),
-                pullRequestEntity.getReviewers().stream().map(UserEntity::getUsername).toArray(String[]::new),
+                pullRequestEntity.getReviewers().stream().map(UserEntity::getUserId).toArray(String[]::new),
                 pullRequestEntity.getMergedAt(),
                 pullRequestEntity.getStatus()
         );

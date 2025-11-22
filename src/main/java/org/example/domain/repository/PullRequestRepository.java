@@ -16,4 +16,10 @@ public interface PullRequestRepository {
     Response<PullRequest> getPullRequestById(
         String pullRequestId
     );
+
+    Response<Void> reassignReviewer(
+            String oldUserId,
+            String newUserId,
+            String pullRequestId
+    );
 }

@@ -36,8 +36,8 @@ public class PullRequestRepositoryImpl implements PullRequestRepository {
     ) {
         Query prQuery = entityManager.createNativeQuery(
                 """
-                insert into pull_requests (pull_request_id, pull_request_name, user_id)
-                values (:pullRequestId, :pullRequestName, :authorId)
+                insert into pull_requests (pull_request_id, pull_request_name, user_id, status)
+                values (:pullRequestId, :pullRequestName, :authorId, 'OPEN')
                 """
         );
         prQuery.setParameter("pullRequestId", pullRequestId);
@@ -65,6 +65,35 @@ public class PullRequestRepositoryImpl implements PullRequestRepository {
         try {
             PullRequestEntity prEntity = entityManager.find(PullRequestEntity.class, pullRequestId);
             return new Success<>(pullRequestMapper.toDomain(prEntity));
+        } catch (Exception e) {
+            return new Error<>();
+        }
+    }
+
+    @Override
+    public Response<Void> reassignReviewer(String oldUserId, String newUserId, String pullRequestId) {
+        try {
+            Query deleteOldIdQuery = entityManager.createNativeQuery(
+        """
+                delete from user_pr where (user_id = :oldUserId) and (pull_request_id = :pullRequestId)
+                """
+            );
+
+            deleteOldIdQuery.setParameter("oldUserId", oldUserId);
+            deleteOldIdQuery.setParameter("pullRequestId", pullRequestId);
+            int deletedRows = deleteOldIdQuery.executeUpdate();
+
+            Query assignNewUserId = entityManager.createNativeQuery(
+        """
+                insert into user_pr (user_id, pull_request_id) values (:newUserId, :pullRequestId)
+                """
+            );
+
+            assignNewUserId.setParameter("newUserId", newUserId);
+            assignNewUserId.setParameter("pullRequestId", pullRequestId);
+            assignNewUserId.executeUpdate();
+
+            return new Success<>();
         } catch (Exception e) {
             return new Error<>();
         }

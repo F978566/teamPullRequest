@@ -93,7 +93,7 @@ public class UserRepositoryImpl implements UserRepository {
             """
                     select u.user_id from user_entity u
                     left join user_pr upr on upr.user_id = u.user_id
-                    left join pull_requests pr on pr.pull_request_id = upr.pull_request_id\s
+                    left join pull_requests pr on pr.pull_request_id = upr.pull_request_id
                         and pr.status = 'OPEN'  -- Count only OPEN PRs for current workload
                     where u.user_id not in (:excludeUsersId)
                     and u.team_name = :teamName
