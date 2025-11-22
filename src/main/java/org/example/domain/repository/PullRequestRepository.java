@@ -22,4 +22,8 @@ public interface PullRequestRepository {
             String newUserId,
             String pullRequestId
     );
+
+    Response<Void> mergePullRequest(
+        String pullRequestId
+    );
 }

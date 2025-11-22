@@ -98,4 +98,23 @@ public class PullRequestRepositoryImpl implements PullRequestRepository {
             return new Error<>();
         }
     }
+
+    @Override
+    public Response<Void> mergePullRequest(String pullRequestId) {
+        try {
+            Query q = entityManager.createNativeQuery(
+        """
+                update pull_requests set status = 'MERGED', merged_at = CURRENT_DATE
+                where pull_request_id = :pullRequestId
+                """
+            );
+
+            q.setParameter("pullRequestId", pullRequestId);
+
+            q.executeUpdate();
+            return new Success<>();
+        } catch (Exception e) {
+            return new Error<>();
+        }
+    }
 }
