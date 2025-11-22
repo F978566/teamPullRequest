@@ -117,4 +117,27 @@ public class PullRequestRepositoryImpl implements PullRequestRepository {
             return new Error<>();
         }
     }
+
+    @Override
+    public Response<List<PullRequest>> getAllUsersPullRequest(String userId) {
+        try {
+            Query q = entityManager.createNativeQuery(
+        """
+                SELECT pr.* FROM user_entity u
+                JOIN user_pr upr ON upr.user_id = u.user_id
+                JOIN pull_requests pr ON pr.pull_request_id = upr.pull_request_id
+                WHERE u.user_id = :userId
+                """,
+                PullRequestEntity.class
+            );
+
+            q.setParameter("userId", userId);
+
+            List<PullRequestEntity> prEntityList = q.getResultList();
+
+            return new Success<>(prEntityList.stream().map(pullRequestMapper::toDomain).toList());
+        } catch (Exception e) {
+            return new Error<>();
+        }
+    }
 }

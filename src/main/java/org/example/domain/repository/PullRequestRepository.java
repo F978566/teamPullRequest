@@ -26,4 +26,8 @@ public interface PullRequestRepository {
     Response<Void> mergePullRequest(
         String pullRequestId
     );
+
+    Response<List<PullRequest>> getAllUsersPullRequest(
+        String userId
+    );
 }
